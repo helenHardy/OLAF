@@ -1,0 +1,225 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.addBtn {
+    padding: 0.75rem 1.5rem;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tableContainer {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th {
+    padding: 1.25rem;
+    background: rgba(0, 0, 0, 0.02);
+    border-bottom: 2px solid var(--border);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-light);
+}
+
+.table td {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.name {
+    font-weight: 700;
+}
+
+.typeBadge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.paid {
+    background: var(--success);
+    color: white;
+}
+
+.debt {
+    background: var(--warning);
+    color: white;
+}
+
+.free {
+    background: var(--info);
+    color: white;
+}
+
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal {
+    background: var(--surface);
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 480px;
+    box-shadow: var(--shadow-lg);
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.input {
+    width: 100%;
+    padding: 0.85rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.footer {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btnCancel {
+    flex: 1;
+    padding: 1rem;
+    background: var(--bg);
+    border-radius: var(--radius);
+    font-weight: 700;
+}
+
+.btnSave {
+    flex: 1;
+    padding: 1rem;
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius);
+    font-weight: 700;
+}
+
+.reportGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.debtCard {
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+}
+
+.settleBtn {
+    margin-top: 1.5rem;
+    padding: 0.75rem;
+    background: var(--primary);
+    color: white;
+    font-weight: 800;
+    border-radius: var(--radius);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.settleBtn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.settleBtn:disabled {
+    background: var(--text-light);
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+.debtItemsList {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.debtItem {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.debtItemName {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.viewToggle {
+    background: var(--bg);
+    padding: 0.25rem;
+    border-radius: var(--radius);
+    display: flex;
+    gap: 0.25rem;
+}
+
+.viewToggle button {
+    padding: 0.5rem 1rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-light);
+    transition: all 0.2s;
+}
+
+.viewToggle button.activeView {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}

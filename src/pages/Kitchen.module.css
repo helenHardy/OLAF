@@ -1,0 +1,183 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-height: calc(100vh - 120px);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.titleBadge {
+    background: var(--primary);
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    padding: 0.5rem;
+}
+
+.board::-webkit-scrollbar {
+    display: none;
+}
+
+.orderCard {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    border-top: 5px solid var(--warning);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.orderCard[data-status="PREPARING"] {
+    border-top-color: var(--info);
+}
+
+.orderCard[data-status="READY"] {
+    border-top-color: var(--success);
+}
+
+.orderHeader {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.orderMeta h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.orderTime {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.orderItems {
+    flex: 1;
+    padding: 1.25rem;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.itemQuantity {
+    background: var(--bg);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    margin-right: 0.75rem;
+}
+
+.itemName {
+    font-weight: 600;
+    flex: 1;
+}
+
+.orderFooter {
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.02);
+    border-top: 1px solid var(--border);
+}
+
+.statusBtn {
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btnPending {
+    background: var(--warning);
+    color: white;
+}
+
+.btnPreparing {
+    background: var(--info);
+    color: white;
+}
+
+.btnReady {
+    background: var(--success);
+    color: white;
+}
+
+.tabs {
+    display: flex;
+    gap: 1rem;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 0.4rem;
+    border-radius: 50px;
+}
+
+.tabBtn {
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    transition: all 0.3s ease;
+    color: var(--text-light);
+}
+
+.activeTab {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.historyBadge {
+    font-size: 0.7rem;
+    opacity: 0.6;
+    margin-left: 0.5rem;
+}

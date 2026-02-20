@@ -1,0 +1,370 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.tabs {
+    display: flex;
+    background: var(--bg);
+    padding: 0.25rem;
+    border-radius: 12px;
+    gap: 0.25rem;
+}
+
+.tab {
+    padding: 0.5rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab:hover {
+    color: var(--text);
+}
+
+.activeTab {
+    background: var(--surface);
+    color: var(--primary) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+
+.addBtn {
+    background: var(--primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.2);
+}
+
+.card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.tableContainer {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th {
+    padding: 1.25rem 1.5rem;
+    background: rgba(0, 0, 0, 0.02);
+    color: var(--text-light);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border);
+}
+
+.table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.productName {
+    font-weight: 700;
+    color: var(--text);
+    display: block;
+}
+
+.productDesc {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.badge {
+    padding: 0.35rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badgeStock {
+    background: rgba(46, 213, 115, 0.1);
+    color: var(--success);
+}
+
+.badgeNoStock {
+    background: rgba(30, 144, 255, 0.1);
+    color: var(--info);
+}
+
+.price {
+    font-weight: 700;
+    color: var(--text);
+}
+
+.quantity {
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.lowStock {
+    color: var(--danger);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.actionBtns {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.iconBtn {
+    padding: 0.5rem;
+    border-radius: 8px;
+    color: var(--text-light);
+}
+
+.iconBtn:hover {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.editBtn:hover {
+    color: var(--info);
+}
+
+.deleteBtn:hover {
+    color: var(--danger);
+}
+
+.logsTable td {
+    font-size: 0.9rem;
+}
+
+.logQty {
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.logReason {
+    font-style: italic;
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.logUser {
+    font-weight: 600;
+    color: var(--text);
+}
+
+
+.stockControl {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.addStockBtn {
+    padding: 0.25rem;
+    border-radius: 4px;
+    background: rgba(255, 71, 87, 0.1);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.addStockBtn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 1rem;
+}
+
+.modal {
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 450px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.formGroup label {
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.input:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.modalActions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.cancelBtn {
+    flex: 1;
+    padding: 0.85rem;
+    background: var(--bg);
+    border-radius: var(--radius);
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.saveBtn {
+    flex: 1;
+    padding: 0.85rem;
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius);
+    font-weight: 700;
+}
+
+.productThumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: var(--bg);
+}
+
+.imageUploadWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.imagePreview {
+    width: 100%;
+    height: 120px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px dashed var(--border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.imagePreview:hover {
+    border-color: var(--primary);
+}
+
+.imagePreview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.imagePlaceholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-light);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+
+.categoryRow {
+    background: rgba(0, 168, 232, 0.05);
+}
+
+.categoryHeader {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.75rem 1.5rem !important;
+}
